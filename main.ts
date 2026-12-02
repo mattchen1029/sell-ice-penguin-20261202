@@ -47,6 +47,9 @@ function validateLine(line: string): void {
   if (!line.trim()) {
     throw new Error('line must not be only whitespace');
   }
+  if (line !== line.trim()) {
+    throw new Error('line must not start or end with whitespace');
+  }
   // The gate reads the file as UTF-8 text; a stray control character would
   // still count toward the 199 but could garble the line on the feed, so
   // refuse any character below the space that is not already excluded above.
